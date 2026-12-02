@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Canvas | Your Inspiration Space</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" id="logoLink">✿ Mood Canvas</a>
+
+    <nav>
+        <button id="homeButton" class="nav-btn active">Explore</button>
+        <button id="collectionButton" class="nav-btn">
+            ♡ My Collection <span id="savedCount">0</span>
+        </button>
+    </nav>
+</header>
+
+<section class="hero">
+    <p class="eyebrow">YOUR LITTLE CORNER OF INSPIRATION</p>
+    <h1>Find your <span>happy place.</span></h1>
+    <p>Collect beautiful moments, discover your interests and create your own world.</p>
+</section>
+
+<main class="container">
+
+    <!-- UPLOAD SECTION -->
+    <section class="upload-section">
+        <div>
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h2>Add your favourite pictures</h2>
+            <p class="muted">
+                Upload 5–8 of your own pictures in each category.
+            </p>
+        </div>
+
+        <form id="uploadForm">
+            <label for="uploadCategory">Choose category</label>
+            <select id="uploadCategory" required>
+                <option value="Animals">Animals</option>
+                <option value="Wallpapers">Wallpapers</option>
+                <option value="Sunrise & Sunset">Sunrise & Sunset</option>
+                <option value="Nature">Nature</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Food & Drinks">Food & Drinks</option>
+            </select>
+
+            <label for="uploadSubcategory">Choose type</label>
+            <select id="uploadSubcategory" required></select>
+
+            <label for="imageFiles">Select your pictures</label>
+            <input
+                type="file"
+                id="imageFiles"
+                accept="image/*"
+                multiple
+                required
+            >
+
+            <p id="uploadHint" class="muted">
+                Select up to 8 pictures per category.
+            </p>
+
+            <button type="submit" class="upload-btn">
+                + Add Pictures
+            </button>
+
+            <p id="uploadMessage" role="status"></p>
+        </form>
+    </section>
+
+    <!-- CATEGORY SECTION -->
+    <section class="category-section">
+        <p class="eyebrow">EXPLORE YOUR INTERESTS</p>
+        <h2>Browse Categories</h2>
+
+        <div class="category-list">
+            <button class="category-btn active" data-category="All">All</button>
+            <button class="category-btn" data-category="Animals">🐾 Animals</button>
+            <button class="category-btn" data-category="Wallpapers">🖥 Wallpapers</button>
+            <button class="category-btn" data-category="Sunrise & Sunset">🌅 Sunrise & Sunset</button>
+            <button class="category-btn" data-category="Nature">🌿 Nature</button>
+            <button class="category-btn" data-category="Fashion">👗 Fashion</button>
+            <button class="category-btn" data-category="Food & Drinks">☕ Food & Drinks</button>
+        </div>
+
+        <div id="categoryCounts" class="category-counts"></div>
+        <div id="subFilterList" class="sub-filter-list"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <span>⌕</span>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search pictures by name or category..."
+        >
+        <button id="clearSearch">Clear</button>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+        <div class="gallery-heading">
+            <div>
+                <p class="eyebrow">YOUR VISUAL DIARY</p>
+                <h2 id="galleryTitle">Explore all pictures</h2>
+            </div>
+            <span id="imageCount">0 pictures</span>
+        </div>
+
+        <div id="imageGallery" class="gallery"></div>
+
+        <div id="emptyMessage" class="empty-message" hidden>
+            <span>🌷</span>
+            <h3>Your gallery is waiting!</h3>
+            <p>Add your pictures or try another category.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>✿ Mood Canvas</h3>
+    <p>Find beauty in the little things.</p>
+    <p>Made with ♡</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
